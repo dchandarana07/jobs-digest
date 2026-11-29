@@ -1,19 +1,19 @@
 {
   "lastRun": {
-    "at": "2026-11-28T22:09:24.396Z",
-    "runDate": "2026-11-28",
+    "at": "2026-11-29T12:08:36.757Z",
+    "runDate": "2026-11-29",
     "sources": {
       "cjb": {
         "ok": true,
-        "found": 46
+        "found": 8
       },
       "idealist": {
         "ok": true,
-        "found": 32
+        "found": 24
       },
       "nafsn": {
         "ok": true,
-        "found": 42
+        "found": 0
       },
       "wildteam": {
         "ok": true,

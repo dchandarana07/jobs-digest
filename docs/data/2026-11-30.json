@@ -98,7 +98,8 @@
       "jobType": "Permanent",
       "salary": "$145,000 - $155,000 per year",
       "category": "admin-leadership",
-      "url": "https://www.conservationjobboard.com/job-listing-director-of-finance--administration-washington-dc/1655076911"
+      "url": "https://www.conservationjobboard.com/job-listing-director-of-finance--administration-washington-dc/1655076911",
+      "alsoOn": "WildTeam"
     },
     {
       "source": "cjb",
@@ -495,6 +496,17 @@
       "salary": "USD 18.00 - 23.00/hour",
       "category": "Children Youth",
       "url": "https://www.idealist.org/en/nonprofit-job/5da8624b65ac4e8082bf22bcf4d3e27f-counselor-brooklyn-or-bronx-site-children-of-promise-nyc-brooklyn"
+    },
+    {
+      "source": "idealist",
+      "date": "2026-11-30",
+      "title": "Deputy Director",
+      "org": "Tribal EcoRestoration Alliance",
+      "location": "Lower Lake, California",
+      "jobType": "Full Time",
+      "salary": "USD 95000.00 - 105000.00/year",
+      "category": "Climate Change, Community Development, Environment",
+      "url": "https://www.idealist.org/en/nonprofit-job/7d32ee78d1b24923b27d1588a9b05892-deputy-director-tribal-ecorestoration-alliance-lower-lake"
     },
     {
       "source": "idealist",
@@ -1485,6 +1497,29 @@
       "salary": "USD 5000.00 - 5000.00/year",
       "category": "Children Youth, Community Development, Family",
       "url": "https://www.idealist.org/en/nonprofit-job/ab9575fa78dd40fc9dd8341db0a48481-young-mother-psychosocial-program-maternal-health-and-lactation-consultancy-stars-st-andrews-refugee-services-downtown"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-11-30",
+      "title": "Director of Finance & Administration",
+      "org": "Casey Trees",
+      "location": "Washington, District of Columbia, United States",
+      "jobType": "Full time, Permanent",
+      "salary": "$145,000 – $155,000 per year + Benefits",
+      "category": "Wildlife Conservation",
+      "url": "https://greenjobs.greenjobsearch.org/jobs/director-of-finance-administration/",
+      "alsoOn": "Conservation Job Board"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-11-30",
+      "title": "Senior Communications Manager, Environmental Health",
+      "org": "Natural Resources Defense Council, Inc.",
+      "location": "US (Hybrid)",
+      "jobType": "Full time, Permanent",
+      "salary": "$103,500 – $115,000 + Benefits",
+      "category": "Environmental Management",
+      "url": "https://careers-nrdc.icims.com/jobs/6148/senior-communications-manager%2c-environmental-health/job"
     }
   ]
 }

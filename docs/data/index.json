@@ -1,23 +1,23 @@
 {
   "lastRun": {
-    "at": "2026-12-04T04:31:01.882Z",
-    "runDate": "2026-12-03",
+    "at": "2026-12-04T22:30:36.331Z",
+    "runDate": "2026-12-04",
     "sources": {
       "cjb": {
         "ok": true,
-        "found": 138
+        "found": 144
       },
       "idealist": {
         "ok": true,
-        "found": 319
+        "found": 353
       },
       "wildteam": {
         "ok": true,
-        "found": 11
+        "found": 14
       },
       "nafsn": {
         "ok": false,
-        "error": "fetch failed",
+        "error": "HTTP 404 for https://members.foodsystemsnetwork.org/members/classifieds5.php?org_id=NAFS",
         "found": 0
       }
     }
@@ -34,11 +34,22 @@
   ],
   "days": [
     {
+      "date": "2026-12-04",
+      "total": 199,
+      "counts": {
+        "cjb": 53,
+        "idealist": 143,
+        "nafsn": 0,
+        "wildteam": 3,
+        "greenjobs": 0
+      }
+    },
+    {
       "date": "2026-12-03",
-      "total": 155,
+      "total": 156,
       "counts": {
         "cjb": 44,
-        "idealist": 109,
+        "idealist": 110,
         "nafsn": 0,
         "wildteam": 2,
         "greenjobs": 0

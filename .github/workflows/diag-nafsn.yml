@@ -1,0 +1,18 @@
+name: diag-nafsn (temporary)
+on:
+  push:
+    branches: [claude/blissful-wozniak-2us4zj]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          set +e
+          for h in members.foodsystemsnetwork.org foodsystemsnetwork.org www.foodsystemsnetwork.org; do
+            echo "== $h"; dig +short A $h; dig +short CNAME $h; dig +short NS $h
+          done
+          echo "== whois"; whois foodsystemsnetwork.org | grep -iE "expir|status|name server" | head
+          for u in https://members.foodsystemsnetwork.org/members/classifieds5.php?org_id=NAFS https://foodsystemsnetwork.org/ https://www.foodsystemsnetwork.org/; do
+            echo "== $u"; curl -sS -o /tmp/p -w '%{http_code} %{url_effective}\n' -L -m 20 "$u"; head -c 300 /tmp/p; echo
+          done

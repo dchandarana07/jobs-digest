@@ -39,11 +39,20 @@ export async function fetchText(url, { headers = {}, retries = 2, timeoutMs = 30
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
       return await res.text();
     } catch (err) {
-      lastErr = err;
+      // fetch() reports every network problem as a bare "fetch failed"; the
+      // real reason (DNS, TLS, refused connection, ...) is on err.cause.
+      lastErr = err.cause ? new Error(`${err.message}: ${describeCause(err.cause)} (${url})`, { cause: err.cause }) : err;
       if (attempt < retries) await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
     }
   }
   throw lastErr;
+}
+
+function describeCause(cause) {
+  const parts = [cause.code, cause.message].filter(Boolean);
+  // undici nests the socket error one level deeper for some failures.
+  if (cause.cause) parts.push(describeCause(cause.cause));
+  return [...new Set(parts)].join(' — ');
 }
 
 export async function fetchJson(url, options = {}) {

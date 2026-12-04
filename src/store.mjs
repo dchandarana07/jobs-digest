@@ -21,7 +21,9 @@ export const SOURCES = {
 // No longer scraped, but kept so older days still show their postings. The
 // dashboard and Excel files hide a retired source on days it has none.
 // Green Jobs put its whole site behind a Cloudflare bot check in Nov 2026.
-export const RETIRED_SOURCES = ['greenjobs'];
+// NAFSN shut down its members.foodsystemsnetwork.org classifieds (404 since
+// Dec 1 2026) and moved to a Circle community behind a Cloudflare bot check.
+export const RETIRED_SOURCES = ['greenjobs', 'nafsn'];
 
 function dayPath(date) {
   return path.join(DATA_DIR, `${date}.json`);

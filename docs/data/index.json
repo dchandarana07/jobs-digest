@@ -1,6 +1,6 @@
 {
   "lastRun": {
-    "at": "2026-12-03T17:19:16.063Z",
+    "at": "2026-12-04T04:31:01.882Z",
     "runDate": "2026-12-03",
     "sources": {
       "cjb": {
@@ -9,11 +9,11 @@
       },
       "idealist": {
         "ok": true,
-        "found": 247
+        "found": 319
       },
       "wildteam": {
         "ok": true,
-        "found": 8
+        "found": 11
       },
       "nafsn": {
         "ok": false,
@@ -35,32 +35,32 @@
   "days": [
     {
       "date": "2026-12-03",
-      "total": 80,
+      "total": 155,
       "counts": {
         "cjb": 44,
-        "idealist": 36,
+        "idealist": 109,
         "nafsn": 0,
-        "wildteam": 0,
+        "wildteam": 2,
         "greenjobs": 0
       }
     },
     {
       "date": "2026-12-02",
-      "total": 158,
+      "total": 159,
       "counts": {
         "cjb": 48,
         "idealist": 107,
         "nafsn": 0,
-        "wildteam": 3,
+        "wildteam": 4,
         "greenjobs": 0
       }
     },
     {
       "date": "2026-12-01",
-      "total": 155,
+      "total": 156,
       "counts": {
         "cjb": 46,
-        "idealist": 107,
+        "idealist": 108,
         "nafsn": 0,
         "wildteam": 2,
         "greenjobs": 0

@@ -554,6 +554,17 @@
     {
       "source": "idealist",
       "date": "2026-12-08",
+      "title": "After-School Academic Tutor (Part-Time)",
+      "org": "Aspire Education",
+      "location": "San Francisco, California",
+      "jobType": "Part Time",
+      "salary": "USD 30.00 - 45.00/hour",
+      "category": "Community Development, Education, Volunteering",
+      "url": "https://www.idealist.org/en/nonprofit-job/37f8a74d8bbc446d905e425f40f58f6a-after-school-academic-tutor-part-time-aspire-education-san-francisco"
+    },
+    {
+      "source": "idealist",
+      "date": "2026-12-08",
       "title": "Assistant Director of Stewardship & Giving",
       "org": "Mobile Loaves & Fishes",
       "location": "Austin, Texas",
@@ -891,6 +902,17 @@
       "salary": "USD 65000.00 - 65000.00/year",
       "category": "Children Youth, Sports Recreation",
       "url": "https://www.idealist.org/en/nonprofit-job/7d04df79ff284abc893ca80f686f0ee3-development-manager-youth-enrichment-services-yes-boston"
+    },
+    {
+      "source": "idealist",
+      "date": "2026-12-08",
+      "title": "Development Specialist",
+      "org": "Haymarket Center",
+      "location": "Chicago, Illinois",
+      "jobType": "Full Time",
+      "salary": "USD 45000.00 - 50000.00/year",
+      "category": "Community Development, Health Medicine, Housing Homelessness",
+      "url": "https://www.idealist.org/en/nonprofit-job/a198903e23904f6fb379850ece675e16-development-specialist-haymarket-center-chicago"
     },
     {
       "source": "idealist",
@@ -1870,6 +1892,17 @@
       "salary": "$100,000 – $110,000",
       "category": "Wildlife Conservation",
       "url": "https://tpl.catsone.com/careers/13305/jobs/16879856-Salesforce-Developer"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-08",
+      "title": "Senior Campaign Advisor, Load Growth",
+      "org": "Sierra Club",
+      "location": "Remote",
+      "jobType": "Full time, Permanent",
+      "salary": "$113,000 – $117,000 per year",
+      "category": "Carbon, Climate & Energy",
+      "url": "https://jobs.lever.co/sierraclub/cc553b58-f40e-4064-bd15-361bc277d5cd"
     }
   ]
 }

@@ -263,7 +263,8 @@
       "jobType": "Permanent",
       "salary": "$200,000 per year",
       "category": "admin-leadership-forestry-land-trust",
-      "url": "https://www.conservationjobboard.com/job-listing-executive-director-littleton-massachusetts/3786067491"
+      "url": "https://www.conservationjobboard.com/job-listing-executive-director-littleton-massachusetts/3786067491",
+      "alsoOn": "WildTeam"
     },
     {
       "source": "cjb",
@@ -2112,6 +2113,62 @@
       "salary": "USD 22.00 - 25.00/hour",
       "category": "Arts Music, Children Youth, Civic Engagement",
       "url": "https://www.idealist.org/en/nonprofit-job/11ed689adaf64a338e57524640406afa-youth-workshop-facilitator-creative-technology-in-a-perfect-world-washington"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-09",
+      "title": "Communications and Outreach Assistant",
+      "org": "National Audubon Society",
+      "location": "Palm Desert, CA (Hybrid)",
+      "jobType": "Full time, Fixed term",
+      "salary": "$20 per hour",
+      "category": "Wildlife Conservation",
+      "url": "https://audubon.wd503.myworkdayjobs.com/Audubon/job/Palm-Desert-CA/Communications-and-Outreach-Assistant_JR1298"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-09",
+      "title": "Director, Institutional Giving",
+      "org": "National Audubon Society",
+      "location": "Washington, DC · Chicago, IL (Hybrid)",
+      "jobType": "Full time, Permanent",
+      "salary": "$133,600 – $150,300 per year",
+      "category": "Wildlife Conservation",
+      "url": "https://audubon.wd503.myworkdayjobs.com/Audubon/job/Washington-DC/Director--Institutional-Giving_JR1300"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-09",
+      "title": "Executive Director",
+      "org": "New England Forestry Foundation",
+      "location": "Flexible New England-based location (Remote)",
+      "jobType": "Full time, Permanent",
+      "salary": "$75,000 – $85,000",
+      "category": "Carbon, Climate & Energy",
+      "url": "https://greenjobs.greenjobsearch.org/jobs/executive-director-214/",
+      "alsoOn": "Conservation Job Board"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-09",
+      "title": "Manager, Prospect Engagement",
+      "org": "National Audubon Society",
+      "location": "New York, NY (Hybrid)",
+      "jobType": "Full time, Permanent",
+      "salary": "$94,450 – $106,250 per year",
+      "category": "Wildlife Conservation",
+      "url": "https://audubon.wd503.myworkdayjobs.com/Audubon/job/New-York-NY/Manager--Prospect-Engagement_JR1292"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-09",
+      "title": "Range Ecologist (MO)",
+      "org": "National Audubon Society",
+      "location": "Remote (40)",
+      "jobType": "Full time, Permanent",
+      "salary": "$57,031 – $63,000 per year",
+      "category": "Wildlife Conservation",
+      "url": "https://audubon.wd503.myworkdayjobs.com/Audubon/job/Remote-40/Range-Ecologist--MO-_JR1291"
     }
   ]
 }

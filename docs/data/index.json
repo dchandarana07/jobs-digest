@@ -1,19 +1,19 @@
 {
   "lastRun": {
-    "at": "2026-12-10T05:43:17.775Z",
-    "runDate": "2026-12-09",
+    "at": "2026-12-10T18:30:40.191Z",
+    "runDate": "2026-12-10",
     "sources": {
       "cjb": {
         "ok": true,
-        "found": 119
+        "found": 160
       },
       "idealist": {
         "ok": true,
-        "found": 344
+        "found": 279
       },
       "wildteam": {
         "ok": true,
-        "found": 18
+        "found": 30
       },
       "nafsn": {
         "ok": false,
@@ -34,35 +34,46 @@
   ],
   "days": [
     {
-      "date": "2026-12-09",
-      "total": 192,
+      "date": "2026-12-10",
+      "total": 80,
       "counts": {
-        "cjb": 71,
-        "idealist": 121,
+        "cjb": 41,
+        "idealist": 39,
         "nafsn": 0,
         "wildteam": 0,
         "greenjobs": 0
       }
     },
     {
+      "date": "2026-12-09",
+      "total": 197,
+      "counts": {
+        "cjb": 71,
+        "idealist": 121,
+        "nafsn": 0,
+        "wildteam": 5,
+        "greenjobs": 0
+      }
+    },
+    {
       "date": "2026-12-08",
-      "total": 229,
+      "total": 235,
       "counts": {
         "cjb": 104,
         "idealist": 121,
         "nafsn": 0,
-        "wildteam": 4,
+        "wildteam": 10,
         "greenjobs": 0
       }
     },
     {
       "date": "2026-12-07",
-      "total": 220,
+      "total": 223,
       "counts": {
         "cjb": 105,
         "idealist": 106,
         "nafsn": 0,
-        "wildteam": 9,
+        "wildteam": 12,
         "greenjobs": 0
       }
     },

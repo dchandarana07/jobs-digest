@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12T07:44:12.746Z",
+  "at": "2026-12-12T18:29:59.944Z",
   "runDate": "2026-12-12",
   "sources": {
     "cjb": {
@@ -8,7 +8,7 @@
     },
     "idealist": {
       "ok": true,
-      "found": 241
+      "found": 247
     },
     "wildteam": {
       "ok": true,

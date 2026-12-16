@@ -1,18 +1,18 @@
 {
-  "at": "2026-12-15T23:24:27.586Z",
-  "runDate": "2026-12-15",
+  "at": "2026-12-16T07:23:27.841Z",
+  "runDate": "2026-12-16",
   "sources": {
     "cjb": {
       "ok": true,
-      "found": 161
+      "found": 160
     },
     "idealist": {
       "ok": true,
-      "found": 243
+      "found": 238
     },
     "wildteam": {
       "ok": true,
-      "found": 27
+      "found": 28
     },
     "nafsn": {
       "ok": false,

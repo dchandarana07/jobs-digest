@@ -1,13 +1,12 @@
 # Daily Jobs Digest
 
-Scrapes new job postings each day from four boards and consolidates them into a
+Scrapes new job postings each day from three boards and consolidates them into a
 per-day digest (web dashboard + downloadable Excel, one worksheet per source):
 
 | Source | Method |
 |---|---|
 | [Conservation Job Board](https://www.conservationjobboard.com/) | HTML, date-sorted listing pages |
 | [Idealist](https://www.idealist.org/) | The site's own public Algolia search API |
-| [NAFSN](https://members.foodsystemsnetwork.org/members/classifieds5.php?org_id=NAFS) | HTML classifieds table |
 | [WildTeam](https://jobs.wildteam.org.uk/?place=United+States) | Job data embedded in the public listing page (Next.js payload) |
 
 WildTeam re-lists many Conservation Job Board postings; those are skipped
@@ -18,6 +17,10 @@ Green Jobs was dropped in Nov 2026: the site now sits behind a Cloudflare bot
 check that blocks all automated access (WildTeam's own Green Jobs re-lists
 stopped at the same time). Its older postings are still in the data and show
 up on the days they were scraped.
+
+NAFSN was dropped in Dec 2026: its members-site classifieds page was taken down
+(404) when the network moved to a Circle community, which sits behind the same
+kind of Cloudflare bot check. Its older postings stay in the data the same way.
 
 ## How it works
 
@@ -40,7 +43,7 @@ up on the days they were scraped.
   Data from the sources that worked is still published.
 - Each scraper checks that it could actually read its page (job cards, dates,
   table rows), not just that it found jobs, because quiet days are normal
-  (CJB posts nothing most weekends; NAFSN posts in batches). A layout change
+  (CJB posts nothing most weekends). A layout change
   shows up as a failure instead of a silent "0 postings".
 - If a scraper hits its page limit and knows it missed postings, it keeps what
   it got and still reports a failure.

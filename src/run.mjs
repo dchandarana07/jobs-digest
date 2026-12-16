@@ -10,7 +10,6 @@ import path from 'node:path';
 import { phxDateString, dateMinusDays } from './util.mjs';
 import { scrapeCjb } from './scrapers/cjb.mjs';
 import { scrapeIdealist } from './scrapers/idealist.mjs';
-import { scrapeNafsn } from './scrapers/nafsn.mjs';
 import { scrapeWildTeam } from './scrapers/wildteam.mjs';
 import { upsertPostings, rebuildIndex, DATA_DIR } from './store.mjs';
 import { writeXlsxForDate } from './xlsx.mjs';
@@ -23,7 +22,6 @@ const ctx = { runDate, windowDates };
 const scrapers = {
   cjb: scrapeCjb,
   idealist: scrapeIdealist,
-  nafsn: scrapeNafsn,
   wildteam: scrapeWildTeam,
 };
 

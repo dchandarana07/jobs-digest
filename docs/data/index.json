@@ -1,6 +1,6 @@
 {
   "lastRun": {
-    "at": "2026-12-20T09:31:45.397Z",
+    "at": "2026-12-20T19:20:25.255Z",
     "runDate": "2026-12-20",
     "sources": {
       "cjb": {
@@ -9,7 +9,7 @@
       },
       "idealist": {
         "ok": true,
-        "found": 127
+        "found": 133
       },
       "wildteam": {
         "ok": true,
@@ -33,6 +33,17 @@
     "greenjobs"
   ],
   "days": [
+    {
+      "date": "2026-12-20",
+      "total": 6,
+      "counts": {
+        "cjb": 0,
+        "idealist": 6,
+        "nafsn": 0,
+        "wildteam": 0,
+        "greenjobs": 0
+      }
+    },
     {
       "date": "2026-12-19",
       "total": 11,

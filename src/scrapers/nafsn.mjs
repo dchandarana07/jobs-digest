@@ -207,6 +207,9 @@ export async function scrapeNafsn({ runDate }) {
     console.log(`  nafsn: read ${cards.length} cards after ${pressed} "see more" presses`);
 
     const postings = toPostings(cards, { runDate });
+    for (const p of postings.slice(0, 3)) {
+      console.log(`  nafsn: e.g. ${p.date} | ${p.title} | ${p.org} | ${p.location} | ${p.category} | ${p.url}`);
+    }
     const reachedCutoff = dated.map((c) => toIsoDate(c.posted)).sort()[0] < oldest;
     if (more && !reachedCutoff && (gaveUp || pressed >= MAX_SEE_MORE)) {
       throw new PartialScrapeError('NAFSN: stopped paging before reaching the lookback window', postings);

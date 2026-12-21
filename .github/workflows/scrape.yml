@@ -20,7 +20,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    # A healthy run takes well under a minute; don't let a hang burn 6 hours.
+    # A healthy run takes a couple of minutes; don't let a hang burn 6 hours.
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -31,6 +31,10 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # NAFSN's jobs list only exists once the page's scripts run, so its
+      # scraper drives headless Chromium.
+      - run: npx playwright install --with-deps chromium
 
       - run: node src/run.mjs
 
@@ -56,16 +60,14 @@ jobs:
           echo "Could not push results after 3 attempts"
           exit 1
 
-      # Data is already committed above; this step only makes the run show red
-      # (and email the repo owner) when one of the scrapers broke.
-      - name: Fail loud if any source failed
+      # Data is already committed above. A board that couldn't be read shows
+      # up as a warning on the run (and on the dashboard) instead of turning
+      # the run red; run.mjs still fails the run if every board failed.
+      - name: Warn about any source that failed
         run: |
           node -e '
             const s = JSON.parse(require("fs").readFileSync("docs/status.json", "utf8"));
             const bad = Object.entries(s.sources).filter(([, v]) => !v.ok);
-            if (bad.length) {
-              console.error("Broken sources:", bad.map(([k, v]) => `${k}: ${v.error}`).join(" | "));
-              process.exit(1);
-            }
-            console.log("All sources OK.");
+            for (const [k, v] of bad) console.log(`::warning title=${k} failed::${v.error}`);
+            console.log(bad.length ? `${bad.length} source(s) failed; see warnings.` : "All sources OK.");
           '

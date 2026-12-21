@@ -7,7 +7,7 @@ per-day digest (web dashboard + downloadable Excel, one worksheet per source):
 |---|---|
 | [Conservation Job Board](https://www.conservationjobboard.com/) | HTML, date-sorted listing pages |
 | [Idealist](https://www.idealist.org/) | The site's own public Algolia search API |
-| [NAFSN](https://members.foodsystemsnetwork.org/members/classifieds5.php?org_id=NAFS) | HTML classifieds table |
+| [NAFSN](https://www.foodsystemsnetwork.org/jobs) | Jobs Portal on the public jobs page, read in headless Chromium (Playwright) |
 | [WildTeam](https://jobs.wildteam.org.uk/?place=United+States) | Job data embedded in the public listing page (Next.js payload) |
 
 WildTeam re-lists many Conservation Job Board postings; those are skipped
@@ -22,7 +22,8 @@ up on the days they were scraped.
 ## How it works
 
 - `src/run.mjs` scrapes a **3-day** window (today and the two days before,
-  Phoenix time; WildTeam looks back 7 days), dedupes by posting URL, and
+  Phoenix time; WildTeam looks back 7 days and NAFSN, which posts a weekly
+  batch, 21 days), dedupes by posting URL, and
   assigns each posting to its own posting date — so re-runs are idempotent,
   late postings are picked up by the next run, and a day stays covered through
   a couple of missed or failed runs.
@@ -36,11 +37,13 @@ up on the days they were scraped.
 
 ## When something breaks
 
-- A run turns red, and GitHub emails the repo owner, when any source fails.
-  Data from the sources that worked is still published.
+- When a source fails, the run stays green but shows a warning naming the
+  source, and the dashboard shows the same warning. Data from the sources
+  that worked is still published. A run only turns red (and GitHub emails the
+  repo owner) when every source failed or the job itself broke.
 - Each scraper checks that it could actually read its page (job cards, dates,
   table rows), not just that it found jobs, because quiet days are normal
-  (CJB posts nothing most weekends; NAFSN posts in batches). A layout change
+  (CJB posts nothing most weekends; NAFSN posts a weekly batch). A layout change
   shows up as a failure instead of a silent "0 postings".
 - If a scraper hits its page limit and knows it missed postings, it keeps what
   it got and still reports a failure.
@@ -51,6 +54,7 @@ up on the days they were scraped.
 
 ```sh
 npm install
+npx playwright install chromium   # for the NAFSN scraper
 node src/run.mjs          # scrape + write data/xlsx
 npx http-server docs      # view the dashboard
 ```

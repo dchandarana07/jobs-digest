@@ -17,6 +17,10 @@ import { chromium } from 'playwright';
 import { cleanText, dateMinusDays, PartialScrapeError } from '../util.mjs';
 
 const URL = 'https://www.foodsystemsnetwork.org/jobs';
+// The portal is a Softr app embedded in that page. We find its address on the
+// jobs page each run (so a rebuilt portal is picked up), and fall back to the
+// address it had in Dec 2026 if the page doesn't show it in time.
+const KNOWN_PORTAL = 'https://blaine45859.softr.app/embed/pages/d965bfbf-c1f0-4a86-8a94-cced562893ae/blocks/list1';
 const LOOKBACK_DAYS = 21;
 const MAX_SEE_MORE = 15;
 const UA =
@@ -83,15 +87,16 @@ function sampleMarkup() {
   return '(no "Posted Date" text in the frame)';
 }
 
-async function findPortalFrame(page, timeoutMs = 60000) {
+// The jobs page loads the portal lazily, so scroll it into view and wait for
+// a frame that looks like the Softr embed.
+async function findPortalUrl(page, timeoutMs = 45000) {
+  await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
+    await page.mouse.wheel(0, 1500).catch(() => {});
     for (const frame of page.frames()) {
-      try {
-        if ((await frame.locator('text=Posted Date').count()) > 0) return frame;
-      } catch {
-        // Frame went away mid-check; try the rest.
-      }
+      const u = frame.url();
+      if (/softr\.app\/embed\//.test(u)) return u;
     }
     await page.waitForTimeout(1000);
   }
@@ -148,11 +153,22 @@ export function toPostings(cards, { runDate }) {
 export async function scrapeNafsn({ runDate }) {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ userAgent: UA });
-    await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    const frame = await findPortalFrame(page);
-    if (!frame) throw new Error('NAFSN: jobs portal not found on the jobs page (page layout changed?)');
-    console.log(`  nafsn: portal frame ${frame.url() || '(inline)'}`);
+    const page = await browser.newPage({ userAgent: UA, viewport: { width: 1280, height: 1600 } });
+    let portal = null;
+    try {
+      portal = await findPortalUrl(page);
+    } catch (err) {
+      console.log(`  nafsn: jobs page didn't load (${err.message}); using the known portal address`);
+    }
+    if (!portal) {
+      console.log('  nafsn: portal not seen on the jobs page; using the known portal address');
+      portal = KNOWN_PORTAL;
+    } else if (portal !== KNOWN_PORTAL) {
+      console.log(`  nafsn: portal moved to ${portal}`);
+    }
+    // Read the portal on its own, as a full page, rather than inside the frame.
+    await page.goto(portal, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    const frame = page.mainFrame();
 
     const oldest = dateMinusDays(runDate, LOOKBACK_DAYS - 1);
     // The portal fills in after its own data request; wait for real cards.

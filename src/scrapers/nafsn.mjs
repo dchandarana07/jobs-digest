@@ -28,36 +28,59 @@ export function toIsoDate(mdyyyy) {
   return `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
 }
 
-// Runs inside the portal's frame. A job card is a list item with an h2 title
-// and labelled fields ("Posted Date", "Work Location", ...), each label being
-// a <p> followed by its value.
+// Runs inside the portal's frame (a Softr app embed). A job card is a list
+// item, by tag or by role, with a heading and labelled fields ("Posted Date",
+// "Work Location", ...). Inside a card we read the text of each leaf element
+// in page order: title, org, category tag, then label, value, label, value.
 function readCards() {
   const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
-  const cards = [];
-  for (const li of document.querySelectorAll('li')) {
-    const h2 = li.querySelector('h2');
-    if (!h2 || !/Posted Date/.test(li.textContent)) continue;
-    // Skip a wrapper item that holds other cards.
-    if (li.querySelector('li h2') && li.querySelectorAll('h2').length > 1) continue;
-    const ps = [...li.querySelectorAll('p')].map((p) => clean(p.textContent));
+  const LABELS = ['Work Location', 'State or Province', 'Posted Date', 'Job Link'];
+  const isCard = (el) =>
+    /Posted Date/.test(el.textContent) && el.querySelector('h1,h2,h3,h4,h5,h6,[role="heading"]');
+  const all = [...document.querySelectorAll('li,[role="listitem"]')].filter(isCard);
+  // Keep the innermost candidates: a card, not a list that wraps cards.
+  const cardsEls = all.filter((el) => !all.some((o) => o !== el && el.contains(o)));
+  const cards = cardsEls.map((li) => {
+    const heading = li.querySelector('h1,h2,h3,h4,h5,h6,[role="heading"]');
+    const title = clean(heading.textContent);
+    const leaves = [...li.querySelectorAll('*')]
+      .filter((el) => !el.children.length && !['SCRIPT', 'STYLE', 'SVG', 'PATH'].includes(el.tagName.toUpperCase()))
+      .map((el) => clean(el.textContent))
+      .filter(Boolean);
     const field = (label) => {
-      const i = ps.indexOf(label);
-      return i >= 0 && i + 1 < ps.length ? ps[i + 1] : '';
+      const i = leaves.indexOf(label);
+      return i >= 0 && i + 1 < leaves.length && !LABELS.includes(leaves[i + 1]) ? leaves[i + 1] : '';
     };
-    const tag = li.querySelector('ul li, ol li');
-    const link = li.querySelector('a[href^="http"]');
-    cards.push({
-      title: clean(h2.textContent),
-      org: ps[0] && ps[0] !== 'Work Location' ? ps[0] : '',
-      category: tag ? clean(tag.textContent) : '',
+    const ti = leaves.indexOf(title);
+    const firstLabel = leaves.findIndex((t) => LABELS.includes(t));
+    const head = leaves.slice(ti + 1, firstLabel < 0 ? undefined : firstLabel).filter((t) => t !== title);
+    const link = [...li.querySelectorAll('a[href]')].map((a) => a.href).find((h) => /^https?:/.test(h));
+    return {
+      title,
+      org: head[0] || '',
+      category: head.slice(1).join(', '),
       workLocation: field('Work Location'),
       region: field('State or Province'),
       posted: field('Posted Date'),
-      url: link ? link.href : '',
-    });
-  }
-  const more = [...document.querySelectorAll('button')].some((b) => /^see more$/i.test(clean(b.textContent)));
+      url: link || field('Job Link'),
+    };
+  });
+  const more = [...document.querySelectorAll('button,[role="button"]')].some((b) => /^see more$/i.test(clean(b.textContent)));
   return { cards, more };
+}
+
+// For the error message when cards can't be read: a slice of the markup
+// around the first "Posted Date" so the next fix doesn't start blind.
+function sampleMarkup() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    if (/Posted Date/.test(walker.currentNode.textContent)) {
+      let el = walker.currentNode.parentElement;
+      for (let i = 0; i < 5 && el.parentElement; i++) el = el.parentElement;
+      return el.outerHTML.replace(/\s+/g, ' ').slice(0, 1500);
+    }
+  }
+  return '(no "Posted Date" text in the frame)';
 }
 
 async function findPortalFrame(page, timeoutMs = 60000) {
@@ -132,7 +155,15 @@ export async function scrapeNafsn({ runDate }) {
     console.log(`  nafsn: portal frame ${frame.url() || '(inline)'}`);
 
     const oldest = dateMinusDays(runDate, LOOKBACK_DAYS - 1);
-    let { cards, more } = await frame.evaluate(readCards);
+    // The portal fills in after its own data request; wait for real cards.
+    let cards = [];
+    let more = false;
+    const ready = Date.now() + 30000;
+    do {
+      ({ cards, more } = await frame.evaluate(readCards));
+      if (cards.some((c) => toIsoDate(c.posted))) break;
+      await page.waitForTimeout(1000);
+    } while (Date.now() < ready);
     let pressed = 0;
     let gaveUp = false;
     while (more && pressed < MAX_SEE_MORE) {
@@ -153,7 +184,10 @@ export async function scrapeNafsn({ runDate }) {
     }
 
     const dated = cards.filter((c) => toIsoDate(c.posted));
-    if (!dated.length) throw new Error('NAFSN: no dated job cards in the jobs portal (page layout changed?)');
+    if (!dated.length) {
+      console.log(`  nafsn: ${cards.length} cards, none dated; markup sample: ${await frame.evaluate(sampleMarkup)}`);
+      throw new Error('NAFSN: no dated job cards in the jobs portal (page layout changed?)');
+    }
     console.log(`  nafsn: read ${cards.length} cards after ${pressed} "see more" presses`);
 
     const postings = toPostings(cards, { runDate });

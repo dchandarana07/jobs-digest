@@ -505,7 +505,8 @@
       "jobType": "Temporary",
       "salary": "$20.35 per hour",
       "category": "marine-biology-wildlife",
-      "url": "https://www.conservationjobboard.com/job-listing-seasonal-animal-care-specialist---wildlife-response-seward-alaska/5084177722"
+      "url": "https://www.conservationjobboard.com/job-listing-seasonal-animal-care-specialist---wildlife-response-seward-alaska/5084177722",
+      "alsoOn": "WildTeam"
     },
     {
       "source": "cjb",
@@ -2101,6 +2102,84 @@
       "salary": "USD 125000.00 - 135000.00/year",
       "category": "Job Workplace",
       "url": "https://www.idealist.org/en/consultant-job/d3b916b1ce814e289a6fadee5fa0ee27-vice-president-for-public-relations-communicationslabor-unions-hailstone-communications-new-york"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-21",
+      "title": "Chief Executive Officer",
+      "org": "Delta Institute",
+      "location": "Chicago, Illinois, United States",
+      "jobType": "Full time, Permanent",
+      "salary": "$225,000 + Benefits",
+      "category": "Carbon, Climate & Energy",
+      "url": "https://greenjobs.greenjobsearch.org/jobs/chief-executive-officer-25/"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-21",
+      "title": "Environmental Education Intern",
+      "org": "Midpeninsula Regional Open Space District",
+      "location": "Los Altos, California, United States (Hybrid)",
+      "jobType": "Part time, Fixed term",
+      "salary": "$75,000 – $85,000",
+      "category": "Wildlife Conservation",
+      "url": "https://greenjobs.greenjobsearch.org/jobs/environmental-education-intern/"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-21",
+      "title": "PhD Opportunity, Connectivity and Migration Pathways of Estuarine Sportfish",
+      "org": "University of South Alabama, Dauphin Island Sea Lab",
+      "location": "Dauphin Island, AL, USA",
+      "jobType": "Full time, Permanent",
+      "salary": "From $22,800",
+      "category": "Ecology",
+      "url": "https://sevenseasmedia.org/job/phd-opportunity-connectivity-and-migration-pathways-of-estuarine-sportfish/"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-21",
+      "title": "Program Specialist",
+      "org": "National Oceanic and Atmospheric Administration (NOAA), Office of General Counsel",
+      "location": "Washington, DC, USA",
+      "jobType": "Full time, Permanent",
+      "salary": "$70,623 – $91,815 per year + Benefits",
+      "category": "Environmental Management",
+      "url": "https://sevenseasmedia.org/job/program-specialist-9/"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-21",
+      "title": "Public Affairs Intern",
+      "org": "Midpeninsula Regional Open Space District",
+      "location": "Los Altos, California, United States (Hybrid)",
+      "jobType": "Full time, Fixed term",
+      "salary": "$75,000 – $85,000",
+      "category": "Environmental Education",
+      "url": "https://greenjobs.greenjobsearch.org/jobs/public-affairs-intern-9/"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-21",
+      "title": "Seasonal Animal Care Specialist, Wildlife Response",
+      "org": "Alaska SeaLife Center",
+      "location": "Seward, AK, USA",
+      "jobType": "Full time, Fixed term",
+      "salary": "$20.35 per hour + Benefits",
+      "category": "Wildlife Conservation",
+      "url": "https://sevenseasmedia.org/job/seasonal-animal-care-specialist-wildlife-response/",
+      "alsoOn": "Conservation Job Board"
+    },
+    {
+      "source": "wildteam",
+      "date": "2026-12-21",
+      "title": "Senior Manager, Information Technology",
+      "org": "OceanX",
+      "location": "New York, NY, USA",
+      "jobType": "Full time, Permanent",
+      "salary": "$195,000 – $230,000 + Benefits",
+      "category": "Marine Conservation",
+      "url": "https://sevenseasmedia.org/job/senior-manager-information-technology/"
     }
   ]
 }
